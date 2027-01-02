@@ -83,7 +83,7 @@ jobs:
 
       - name: Build image
         id: build
-        uses: redhat-actions/buildah-build@719e3c40d8af9790c23eca13f7daa339f2867034  # v3.1.0
+        uses: redhat-actions/buildah-build@fe349219661724c38ee6c7c550cf888f5516b32e  # v3.2.0
         with:
           image: ${{ inputs.image_name }}
           tags: ${{ steps.tags.outputs.tags }}
@@ -101,7 +101,7 @@ jobs:
 
       - name: Push to registry (plain)
         if: inputs.push && inputs.compression_format == ''
-        uses: redhat-actions/push-to-registry@94ade333c38ecc0e60e94785125d9a52ca423b37  # v3.0.0
+        uses: redhat-actions/push-to-registry@8574edeb4472e7345a0730cd12948183718000d3  # v3.0.1
         with:
           image: ${{ inputs.image_name }}
           tags: ${{ steps.tags.outputs.tags }}
@@ -109,7 +109,7 @@ jobs:
 
       - name: Push to registry (optimized compression, spec 005)
         if: inputs.push && inputs.compression_format != ''
-        uses: redhat-actions/push-to-registry@94ade333c38ecc0e60e94785125d9a52ca423b37  # v3.0.0
+        uses: redhat-actions/push-to-registry@8574edeb4472e7345a0730cd12948183718000d3  # v3.0.1
         with:
           image: ${{ inputs.image_name }}
           tags: ${{ steps.tags.outputs.tags }}
@@ -167,7 +167,7 @@ jobs:
 
       - name: Upload Trivy results to GitHub Security
         if: inputs.push && always()
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4.39.7
         with:
           sarif_file: 'trivy-results.sarif'
 
